@@ -53,9 +53,18 @@ Kuva 4. verkon `wifi-mobile` korkattu avain.
 
 #### Miten hyökkäys toimi?
 
+Hyökkäys toteutettiin kaappaamalla liikeneettä ja generoimalla liikennettä verkkoon `wifi-mobile`. Kun verkkoon generoidaan liikennettä, `WPA2-PSK` salatun verkon avain on mahdollista saada selville offline-hyökkäyksen avulla, hyödyntäen salasanalistaa.
+
 ## b) Kirjoita raportti siitä mitä opit ja mitkä asia yllättivät sinut kun tutustuit harjoitukseen.
 
+Harjoituksessa opin hyödyntämään `aircrack-ng suiten:n` eri työkaluja verkkoliikenteen kuuntelemiseen, generoimsieen sekä verkkojen kimppuun hyökkäämiseen. Kiinnostuin myös erilaisista WiFi/Wlan verkkojen salaustavoista ja tutkiessani asiaa syvällisemmin, opin vanhentuneiden salausmekanismien olevan paikoin erittäin heikkoja. En tutustunut WPA3-hyökkäyksiin, joista oli maininta kalvoissa, mutta nopealla googlauksella WPA3 vaikuttaa olevan vaikeammin murrettavissa, joskin silti murrettavissa riippuen konfiguraatiosta ja niin edelleen. Nämä asiat ovat mielestäni mielenkiintoisia ja hyviä tietää omien verkkojen kannalta.
+
+Yleisesti ottaen yllätyin siitä, kuinka heikosti salattuja ja helposti haavoittuvaisia wifi-verkot saattavat olla. Olin kyllä tietoinen että liikennettä voi kuka vaan siepata ilmasta, mutta en olettanut että murtaminen voi olla näinkin helppoa.
+
+
 ## c) Miten suhtautumisesi WLanin turvallisuuteen muuttui sen jälkeen kun teit harjoitukset?
+
+Olen itse yleensä suhtautunut varsin varauksella varsinkin avoimiin wlan-verkkoihin ja pyrkinyt olemaan käyttämättä sellaisia verkkoja, joita en itse hallitse. Tämä tehtävä kyllä avasi haavoittuvuuksia eri salausmekanismeissa - ja vaikutti lähinnä suhtautumiseeni omien langattomien verkkojen konfiguroinnissa salausmekanismien ja salasanojen pituuksien osalta. Mieluiten käyttäisi WPA3-salausta ja pyrkii konfiguroimaan verkot niin, että kalvoissa mainitut Dragonblood-haavoittuvuudet eivät ole mahdollisia.
 
 ## Lähteet 
 

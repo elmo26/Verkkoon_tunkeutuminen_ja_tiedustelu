@@ -53,7 +53,7 @@ Kuva 4. verkon `wifi-mobile` korkattu avain.
 
 #### Miten hyökkäys toimi?
 
-Hyökkäys toteutettiin kaappaamalla liikeneettä ja generoimalla liikennettä verkkoon `wifi-mobile`. Kun verkkoon generoidaan liikennettä, `WPA2-PSK` salatun verkon avain on mahdollista saada selville offline-hyökkäyksen avulla, hyödyntäen salasanalistaa.
+Hyökkäys toteutettiin kaappaamalla liikeneettä ja generoimalla liikennettä verkkoon `wifi-mobile`. Tämän jälkeen kaapattuun liikenteeseen hyökätään offlinessa, hyödyntäen kaapattua liikennettä ja 4-vaiheisia kättelyitä laitteen ja access pointin välillä. Kun verkkoon generoidaan liikennettä, `WPA2-PSK` salatun verkon avain on mahdollista saada selville offline-hyökkäyksen avulla, hyödyntäen salasanalistaa.
 
 ## b) Kirjoita raportti siitä mitä opit ja mitkä asia yllättivät sinut kun tutustuit harjoitukseen.
 

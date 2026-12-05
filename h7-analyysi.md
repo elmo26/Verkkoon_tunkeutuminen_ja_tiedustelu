@@ -23,6 +23,8 @@ Erilaisen liikenteen analysointiin on olemassa työkaluja kuten `Wireshark`, `rt
 
 ### Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali. Analysoi se valitsemallasi työkalulla. 
 
+Ajattelin ensin nauhoittaa oman signaalin sillä sdr-rtl löytyy kotoa, mutta totesin että kaikki kaukosäätimet/ laitteet käyttää infrapunasignaaleita joten ei oikein ollut mitä nauhoittaa. Tästä syystä päätin analysoida tunnilla nauhoittamani signaalin `rtl_433`-ohjelmalla.
+
 ## b) Vapaaehtoinen bonus
 
 ### Analysoi jokin signaalin urh-sovelluksella. Pyri myös tunnistamaan eri kenttien (bittien) merkitys, esimerkiksi laitteen ID tai päälle ja pois. 

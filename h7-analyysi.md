@@ -1,5 +1,7 @@
 # h7 Analyysi
 
+Molemmat signaalianalyysitehtävät on tehty kali linux -virtuaalikoneella. Host os linux mint ja hypervisorina kvm. Virtuaalikoneella 4 prosessoria, 8gb ramia ja 80gb levytilaa.
+
 ## x) Luntti
 
 ### Tee tiivistelmä, "cheatsheet" kurssin alueesta. "Is it actionable?" Laita mukaan tiedot, joilla pystyt käytännössä tekemään verkkoliikenteen analyysia, manipulointia ja purkamista. 
@@ -27,7 +29,10 @@ Ajattelin ensin nauhoittaa oman signaalin sillä sdr-rtl löytyy kotoa, mutta to
 
 ## b) Vapaaehtoinen bonus
 
-### Analysoi jokin signaalin urh-sovelluksella. Pyri myös tunnistamaan eri kenttien (bittien) merkitys, esimerkiksi laitteen ID tai päälle ja pois. 
+### Analysoi jokin signaalin urh-sovelluksella. Pyri myös tunnistamaan eri kenttien (bittien) merkitys, esimerkiksi laitteen ID tai päälle ja pois.
+
+Olin tunnilla nauhoittanut näytteen painemalla nexa-kaukosäätimen eri nappeja. Avasin näytteen suoraan urh-ohjelmassa. Käytin autodetect parameters -ominaisuutta ja pyrin katsomaan että kentät ovat oikein.
+
 
 ## Lähteet
 

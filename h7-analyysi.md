@@ -31,7 +31,25 @@ Ajattelin ensin nauhoittaa oman signaalin sillä sdr-rtl löytyy kotoa, mutta to
 
 ### Analysoi jokin signaalin urh-sovelluksella. Pyri myös tunnistamaan eri kenttien (bittien) merkitys, esimerkiksi laitteen ID tai päälle ja pois.
 
-Olin tunnilla nauhoittanut näytteen painemalla nexa-kaukosäätimen eri nappeja. Avasin näytteen suoraan urh-ohjelmassa. Käytin autodetect parameters -ominaisuutta ja pyrin katsomaan että kentät ovat oikein.
+Olin tunnilla nauhoittanut näytteen painemalla nexa-kaukosäätimen eri nappeja. Avasin näytteen suoraan urh-ohjelmassa. Käytin autodetect parameters -ominaisuutta ja pyrin katsomaan että kentät ovat oikein. Modulaatioksi tuli ASK eli Amplitude-shift keying, jossa kantoaallon amplitudi eli voimakkuus vaihtelee.
+
+Autodetect parameters katsoi yhden raakabitin olevan ajassa 300 mikrosekuntia. Maalailin hieman symboleita ja pääsin itse lähemmäksi 260, joten vaihdoin tämän arvon automaattisesti.
+
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/76168735-73fc-4cb1-b6b8-f0ca49758a26" />
+
+Urh, raakabitti ajassa
+
+Kuten kaikki tietää, yksi tavu on 8 bittiä, joten yritin etsiä tästä signaalista jotakin toistuvaa kuviota. Näyttäisi oleva niin, että raakabitteinä toistuu joko 10100000 tai vastaavasti 10000010.
+
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/88527151-de19-4245-a36e-bbd3f4a1cfce" />
+
+Urh, raakabittien kuviot
+
+Menin urhissa edit -> decoding ja substitution, missä voi määritellä oman dekoodauksen.
+
+<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/7723cd67-6581-4279-bd44-4cbc806bb384" />
+
+Urh dekoodaus
 
 
 ## Lähteet

@@ -45,7 +45,7 @@ rtl_433-komennoissa `rtl_433 -r sample`: lue tiedostosta, `rtl_433 -r -A sample`
 
 ### Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali. Analysoi se valitsemallasi työkalulla. 
 
-Päätin etsiä githubista jonkin sopivan näytteen ja analysoida sen `rtl_433`-ohjelmalla. Löysin näytteen nimeltä "keychain-1M38R-alarmoff.cu8" [rtl_433_tests](https://github.com/merbanan/rtl_433_tests/tree/master)-repositoriosta. Nappasin näytteen itselleni komennolla `wget https://github.com/merbanan/rtl_433_tests/blob/master/tests/simplisafe/keychain-1M38R-alarmoff.cu8`.
+Päätin etsiä githubista jonkin sopivan näytteen ja analysoida sen `rtl_433`-ohjelmalla. Löysin näytteen nimeltä "keychain-1M38R-alarmoff.cu8" [rtl_433_tests](https://github.com/merbanan/rtl_433_tests/tree/master)-repositoriosta. Kansion readme-tiedoston perusteella kyseessä on "Simplisafe Home Security" nimisen firman sensoreista näytteitä. Nappasin näytteen itselleni komennolla `wget https://github.com/merbanan/rtl_433_tests/blob/master/tests/simplisafe/keychain-1M38R-alarmoff.cu8`.
 
 Kokeilin ensin ajamalla vain `rtl_433 -r keychain-1M38R-alarmoff.cu8`, mutta en saanut mitään vastausta. Tämän jälkeen ajoin `rtl_433 -r keychain-1M38R-alarmoff.cu8 -A`, minkä jälkeen näin tuloksia. On luultavasti siis niin, että rtl_433 ei tunnistanut käytössä olevaa protokollaa automaattisesti, eikä siksi osannut dekoodata sitä, sillä ensimmäinen komento ei saanut mitään tulostetta.
 
@@ -56,6 +56,11 @@ kuva 1. rtl_433
 Kuten kuvasta näkyy "detected OOK package" rtl_433 tunnisti liikenteen tyypin on-off keyingiksi, missä radioaaltoa joko lähetetään tai ei. rtl_433 myöskin sanoi guessing modulation: Pulse width modulation with fixed period.
 
 Ohjelma myöskin sanoi lopussa, että "use a flex decoder with -X 'n=name,m=OOK_PWM,s=48,l=304,r=104,g=0,t=102,y=0', joten kokeilin näitä parametreja, mutta en saanut mitään fiksua ulos.
+
+Palasin kyseisen github-repon kansioon missä näyte oli, ja katsoin readme-tiedostosta että kyseiset tuotteet käyttää `PIWM`-modulaatiota, joten `rtl_433` tunnisti modulaation väärin.
+
+Kokeilin vielä manuaalisesti eri sample rateja sekä etsin oikean dekooderin näytteelle ja kokeilin sillä, mutta en saanut näytteen sisältöjä fiksusti ulos.
+
 
 
 

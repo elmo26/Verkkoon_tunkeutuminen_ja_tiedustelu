@@ -59,7 +59,7 @@ Ohjelma myöskin sanoi lopussa, että "use a flex decoder with -X 'n=name,m=OOK_
 
 Palasin kyseisen github-repon kansioon missä näyte oli, ja katsoin readme-tiedostosta että kyseiset tuotteet käyttää `PIWM`-modulaatiota, joten `rtl_433` tunnisti modulaation väärin.
 
-Kokeilin vielä manuaalisesti eri sample rateja , mutta en saanut näytteen sisältöjä fiksusti ulos.
+Kokeilin vielä manuaalisesti eri sample rateja , mutta en saanut näytteen sisältöjä luotattavasti ulos.
 
 
 

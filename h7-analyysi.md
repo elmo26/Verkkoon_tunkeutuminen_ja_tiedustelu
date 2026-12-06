@@ -57,9 +57,9 @@ Kuten kuvasta näkyy "detected OOK package" rtl_433 tunnisti liikenteen tyypin o
 
 Ohjelma myöskin sanoi lopussa, että "use a flex decoder with -X 'n=name,m=OOK_PWM,s=48,l=304,r=104,g=0,t=102,y=0', joten kokeilin näitä parametreja, mutta en saanut mitään fiksua ulos.
 
-Palasin kyseisen github-repon kansioon missä näyte oli, ja katsoin readme-tiedostosta että kyseiset tuotteet käyttää `PIWM`-modulaatiota, joten `rtl_433` tunnisti modulaation väärin.
+Palasin kyseisen github-repon kansioon missä näyte oli, ja katsoin readme-tiedostosta (Zuckschwerdt 2019) että kyseiset tuotteet käyttää `PIWM`-modulaatiota, joten `rtl_433` ilmeisesti tunnisti modulaation väärin.
 
-Kokeilin vielä manuaalisesti eri sample rateja , mutta en saanut näytteen sisältöjä luotattavasti ulos.
+Kokeilin vielä manuaalisesti eri sample rateja , mutta en saanut parempaa tulosta kuin aiemmin.
 
 
 

@@ -6,20 +6,38 @@ Molemmat signaalianalyysitehtävät on tehty kali linux -virtuaalikoneella. Host
 
 ### Tee tiivistelmä, "cheatsheet" kurssin alueesta. "Is it actionable?" Laita mukaan tiedot, joilla pystyt käytännössä tekemään verkkoliikenteen analyysia, manipulointia ja purkamista. 
 
-#### Sähkömagneettinen spektri
+### Sähkömagneettinen spektri
 
 Kaikki langaton tiedonsiirto niin wlan-verkoista kaukosäätimiin ja radiolähetyksiin perustuu radioaaltoihin. Eri taajuudet voi asettaa sähkömagneettiselle spektrille: mitä korkeampi taajuus, sitä isompi tiedonsiirtokyky. Toisaalta, mitä pienempi taajuus, sitä pidempi aallonpituus ja parempi läpäisykyky. Antennin koko myöskin kasvaa mitä pienemmille taajuuksille mennään.
 
 Yleisiä taajuuksia ovat esim wifi-verkot 2,4 ja 5 GHz, sekä 433 MHz, missä useat langattomat laitteet operoi.
 
-#### Liikenteen sieppaus
+### Liikenteen sieppaus & analyysi
 
 Langattoman liikenteen sieppaus toimii samalla tavalla oli sitten kyseessä wifi-liikenteen sieppaus tai muun radioliikenteen sieppaus, sillä radioaallot liikkuu ilmassa. Esimerkiksi 433MHz alueella toimivia radiosignaaleita vaikka kaukosäätimistä voi siepata `sdr-rtl` tai vastaavilla langattoman liikenteen vastaanottimilla. Wlan-liikennettä voi puolestaan siepata siihen tarkoitetuilla wifi-antenneilla.
 
+#### Verkkoliikenteen sieppaus
 
-#### Liikenteen analyysi
+voi käyttää `tcpdump` tai `wireshark` ohjelmia. 
 
-Erilaisen liikenteen analysointiin on olemassa työkaluja kuten `Wireshark`, `rtl_433` ja `urh`. Wiresharkilla voi analysoida mm. ip-verkkoliikennettä, rtl_433 on ohjelma tarkoitettu tiettyjen taajuuksien signaalien analysointiin ja tunnistamiseen (mm 433MHz). rtl_433 osaa tunnistaa monia protokollia automaattisesti. `URH` eli universal radio hacker -ohjelmalla voi mm. nauhoittaa, demoduloida, purkaa ja analysoida erilaisia signaaleita ja protokollia.
+tcpdump: `tcpdump -D` : listaa interfacet, `tcpdump -i interface -w file.pcap` : mikä interface, mihin tiedostoon tallennetaan, `tcpdump -r fle.pcap` : lue tiedostosta.
+
+Wiresharkissa voi filtteröidä liikennettä protokollan, ip osoitteen, mac-osoitteen tms perusteella. Esimerkiksi: `ip.addr == osoite` ja `http.request` 
+
+#### Langaton wlan-liikenne
+
+sieppaamiseen ja murtamiseen voi käyttää `aircrack-ng suite` -ohjelmistoja.
+`airmon-ng start/stop interface` : aloittaa/lopettaa verkkokortin monitor-tilan.
+`airdump-ng -w file interface`: sieppaa liikennettä annetusta interfacesta, tallentaa tiedostoon.
+`aircrack-ng -w wordlist file.pcap` : voidaan yrittää korkata verkon salaus annetusta tiedostosta.
+
+Radioliikenteen sieppaus ja analysointi: rtl_433 on ohjelma tarkoitettu tiettyjen taajuuksien signaalien analysointiin ja tunnistamiseen (mm 433MHz). rtl_433 osaa tunnistaa monia protokollia automaattisesti. `URH` eli universal radio hacker -ohjelmalla voi mm. nauhoittaa, demoduloida, purkaa ja analysoida erilaisia signaaleita ja protokollia.
+
+#### Radiosignaalien analyysi URH:lla
+
+Tarkista että sample rate on oikein asetettu ja että autodetect parameters-toiminto kuvaa raakabittejä ajassa oikein. Katso toistuuko raakabiteissä jokin kaava.
+
+
 
 ## a) Analysoi signaali
 
@@ -57,3 +75,5 @@ Urh dekoodaus
 Karvinen, T 2026. Haaga-Helia ammattikorkeakoulu Verkkoon tunkeutuminen ja tiedustelu -luento 1.12.2026.
 
 Siimes, E 2026. Verkkoon tunkeutuminen ja tiedustelu -kurssin aiemmat tehtävät.
+
+tcpdump manpages 2026. Luettu 6.12.2026. Luettavissa: https://www.tcpdump.org/manpages/tcpdump.1.html

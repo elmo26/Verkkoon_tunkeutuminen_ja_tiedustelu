@@ -1,6 +1,6 @@
 # h7 Analyysi
 
-Molemmat signaalianalyysitehtävät on tehty kali linux -virtuaalikoneella. Host os linux mint ja hypervisorina kvm. Virtuaalikoneella 4 prosessoria, 8gb ramia ja 80gb levytilaa.
+Signaalianalyysitehtävä on tehty kali linux -virtuaalikoneella. Host os linux mint ja hypervisorina kvm. Virtuaalikoneella 4 prosessoria, 8gb ramia ja 80gb levytilaa.
 
 ## x) Luntti
 

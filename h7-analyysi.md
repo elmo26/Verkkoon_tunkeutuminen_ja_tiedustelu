@@ -33,9 +33,11 @@ sieppaamiseen ja murtamiseen voi käyttää `aircrack-ng suite` -ohjelmistoja.
 
 Radioliikenteen sieppaus ja analysointi: rtl_433 on ohjelma tarkoitettu tiettyjen taajuuksien signaalien analysointiin ja tunnistamiseen (mm 433MHz). rtl_433 osaa tunnistaa monia protokollia automaattisesti. `URH` eli universal radio hacker -ohjelmalla voi mm. nauhoittaa, demoduloida, purkaa ja analysoida erilaisia signaaleita ja protokollia.
 
-#### Radiosignaalien analyysi URH:lla
+#### Radiosignaalien analyysi
 
-Tarkista että sample rate on oikein asetettu ja että autodetect parameters-toiminto kuvaa raakabittejä ajassa oikein. Katso toistuuko raakabiteissä jokin kaava.
+URHia käyttäessä tarkista että sample rate on oikein asetettu ja että autodetect parameters-toiminto kuvaa raakabittejä ajassa oikein. Katso toistuuko raakabiteissä jokin kaava.
+
+rtl_433-komennoissa `rtl_433 -r sample`: lue tiedostosta, `rtl_433 -r -A sample`: lue tiedostosta, pulssianalyysi. `rtl_433 -x <optiot> -r sample`: flex dekooderi, tiedosto.
 
 
 
@@ -45,31 +47,18 @@ Tarkista että sample rate on oikein asetettu ja että autodetect parameters-toi
 
 Päätin etsiä githubista jonkin sopivan näytteen ja analysoida sen `rtl_433`-ohjelmalla. Löysin näytteen nimeltä "keychain-1M38R-alarmoff.cu8" [rtl_433_tests](https://github.com/merbanan/rtl_433_tests/tree/master)-repositoriosta. Nappasin näytteen itselleni komennolla `wget https://github.com/merbanan/rtl_433_tests/blob/master/tests/simplisafe/keychain-1M38R-alarmoff.cu8`.
 
+Kokeilin ensin ajamalla vain `rtl_433 -r keychain-1M38R-alarmoff.cu8`, mutta en saanut mitään vastausta. Tämän jälkeen ajoin `rtl_433 -r keychain-1M38R-alarmoff.cu8 -A`, minkä jälkeen näin tuloksia. On luultavasti siis niin, että rtl_433 ei tunnistanut käytössä olevaa protokollaa automaattisesti, eikä siksi osannut dekoodata sitä, sillä ensimmäinen komento ei saanut mitään tulostetta.
+
+<img width="826" height="770" alt="kuva" src="https://github.com/user-attachments/assets/0244dc79-56ea-4854-b820-91270470e006" />
+
+kuva 1. rtl_433
+
+Kuten kuvasta näkyy "detected OOK package" rtl_433 tunnisti liikenteen tyypin on-off keyingiksi, missä radioaaltoa joko lähetetään tai ei. rtl_433 myöskin sanoi guessing modulation: Pulse width modulation with fixed period.
+
+Ohjelma myöskin sanoi lopussa, että "use a flex decoder with -X 'n=name,m=OOK_PWM,s=48,l=304,r=104,g=0,t=102,y=0', joten kokeilin näitä parametreja, mutta en saanut mitään fiksua ulos.
 
 
-## b) Vapaaehtoinen bonus
 
-### Analysoi jokin signaalin urh-sovelluksella. Pyri myös tunnistamaan eri kenttien (bittien) merkitys, esimerkiksi laitteen ID tai päälle ja pois.
-
-Olin tunnilla nauhoittanut näytteen painemalla nexa-kaukosäätimen eri nappeja. Avasin näytteen suoraan urh-ohjelmassa. Käytin autodetect parameters -ominaisuutta ja pyrin katsomaan että kentät ovat oikein. Modulaatioksi tuli ASK eli Amplitude-shift keying, jossa kantoaallon amplitudi eli voimakkuus vaihtelee.
-
-Autodetect parameters katsoi yhden raakabitin olevan ajassa 300 mikrosekuntia. Maalailin hieman symboleita ja pääsin itse lähemmäksi 260, joten vaihdoin tämän arvon automaattisesti.
-
-<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/76168735-73fc-4cb1-b6b8-f0ca49758a26" />
-
-Urh, raakabitti ajassa
-
-Kuten kaikki tietää, yksi tavu on 8 bittiä, joten yritin etsiä tästä signaalista jotakin toistuvaa kuviota. Näyttäisi oleva niin, että raakabitteinä toistuu joko 10100000 tai vastaavasti 10000010.
-
-<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/88527151-de19-4245-a36e-bbd3f4a1cfce" />
-
-Urh, raakabittien kuviot
-
-Menin urhissa edit -> decoding ja substitution, missä voi määritellä oman dekoodauksen.
-
-<img width="2880" height="1800" alt="image" src="https://github.com/user-attachments/assets/7723cd67-6581-4279-bd44-4cbc806bb384" />
-
-Urh dekoodaus
 
 
 ## Lähteet
@@ -79,3 +68,5 @@ Karvinen, T 2026. Haaga-Helia ammattikorkeakoulu Verkkoon tunkeutuminen ja tiedu
 Siimes, E 2026. Verkkoon tunkeutuminen ja tiedustelu -kurssin aiemmat tehtävät.
 
 tcpdump manpages 2026. Luettu 6.12.2026. Luettavissa: https://www.tcpdump.org/manpages/tcpdump.1.html
+
+Zuckschwerdt, R 2019. Simplisafe Home Security Luettu 6.12.2026. Luettavissa: https://github.com/merbanan/rtl_433_tests/blob/master/tests/simplisafe/readme.md

@@ -16,9 +16,9 @@ Yleisiä taajuuksia ovat esim wifi-verkot 2,4 ja 5 GHz, sekä 433 MHz, missä us
 
 Langattoman liikenteen sieppaus toimii samalla tavalla oli sitten kyseessä wifi-liikenteen sieppaus tai muun radioliikenteen sieppaus, sillä radioaallot liikkuu ilmassa. Esimerkiksi 433MHz alueella toimivia radiosignaaleita vaikka kaukosäätimistä voi siepata `sdr-rtl` tai vastaavilla langattoman liikenteen vastaanottimilla. Wlan-liikennettä voi puolestaan siepata siihen tarkoitetuilla wifi-antenneilla.
 
-#### Verkkoliikenteen sieppaus
+#### Verkkoliikenteen sieppaus & analyysi
 
-voi käyttää `tcpdump` tai `wireshark` ohjelmia. 
+voi käyttää `tcpdump` tai `wireshark` ohjelmia. Wiresharkilla voi analysoida verkkoliikennettä.
 
 tcpdump: `tcpdump -D` : listaa interfacet, `tcpdump -i interface -w file.pcap` : mikä interface, mihin tiedostoon tallennetaan, `tcpdump -r fle.pcap` : lue tiedostosta.
 

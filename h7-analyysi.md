@@ -35,7 +35,7 @@ Radioliikenteen sieppaus ja analysointi: rtl_433 on ohjelma tarkoitettu tiettyje
 
 #### Radiosignaalien analyysi
 
-URHia käyttäessä tarkista että sample rate on oikein asetettu ja että autodetect parameters-toiminto kuvaa raakabittejä ajassa oikein. Katso toistuuko raakabiteissä jokin kaava.
+URHia käyttäessä näytteiden tutkimiseen, tarkista että sample rate on oikein asetettu ja että autodetect parameters-toiminto kuvaa raakabittejä ajassa oikein. Katso toistuuko raakabiteissä jokin kaava.
 
 rtl_433-komennoissa `rtl_433 -r sample`: lue tiedostosta, `rtl_433 -r -A sample`: lue tiedostosta, pulssianalyysi. `rtl_433 -x <optiot> -r sample`: flex dekooderi, tiedosto.
 

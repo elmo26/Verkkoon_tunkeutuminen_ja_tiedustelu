@@ -4,9 +4,6 @@ Signaalianalyysitehtävä on tehty kali linux -virtuaalikoneella. Host os linux 
 
 ## x) Luntti
 
-### Yleinen toimintamalli
-
-
 ### Tee tiivistelmä, "cheatsheet" kurssin alueesta. "Is it actionable?" Laita mukaan tiedot, joilla pystyt käytännössä tekemään verkkoliikenteen analyysia, manipulointia ja purkamista. 
 
 ### Sähkömagneettinen spektri

@@ -12,11 +12,25 @@ Kaikki langaton tiedonsiirto niin wlan-verkoista kaukosäätimiin ja radiolähet
 
 Yleisiä taajuuksia ovat esim wifi-verkot 2,4 ja 5 GHz, sekä 433 MHz, missä useat langattomat laitteet operoi.
 
-### Liikenteen sieppaus & analyysi
+### Yleisiä komentoja
 
-Langattoman liikenteen sieppaus toimii samalla tavalla oli sitten kyseessä wifi-liikenteen sieppaus tai muun radioliikenteen sieppaus, sillä radioaallot liikkuu ilmassa. Esimerkiksi 433MHz alueella toimivia radiosignaaleita vaikka kaukosäätimistä voi siepata `sdr-rtl` tai vastaavilla langattoman liikenteen vastaanottimilla. Wlan-liikennettä voi puolestaan siepata siihen tarkoitetuilla wifi-antenneilla.
+Linuksin verkkokortit
+
+* Verkkokortin nimen alku perustuu sen tyyppiin. `lo` = loopback adapteri (localhost), `wl` = WLAN (WiFi) ja en =  Wired Ethernet.
+* Esimerkkejä: `lo` = loopback adapteri, `ensp1s0` = langallinen Ethernet verkkokortti, `wlp4s0` = wifi (langaton) verkkokortti.
+* Kuinka tarkastaa interfacet : `ip a`
+
+Wireshark - käyttäjän lisäys
+* Sudo adduser "user" wireshark
+
+Verkkoyhteyden testaus
+* ping -c 8.8.8.8
+
 
 #### Verkkoliikenteen sieppaus & analyysi
+
+
+Langattoman liikenteen sieppaus toimii samalla tavalla oli sitten kyseessä wifi-liikenteen sieppaus tai muun radioliikenteen sieppaus, sillä radioaallot liikkuu ilmassa. Esimerkiksi 433MHz alueella toimivia radiosignaaleita vaikka kaukosäätimistä voi siepata `sdr-rtl` tai vastaavilla langattoman liikenteen vastaanottimilla. Wlan-liikennettä voi puolestaan siepata siihen tarkoitetuilla wifi-antenneilla.
 
 Työkalut: `tcpdump` tai `wireshark` Wiresharkilla voi analysoida monenlaista liikennettä, mukaanlukien verkkoliikennettä.
 
@@ -39,7 +53,32 @@ URHia käyttäessä näytteiden tutkimiseen, tarkista että sample rate on oikei
 
 rtl_433-komennoissa `rtl_433 -r sample`: lue tiedostosta, `rtl_433 -r -A sample`: lue tiedostosta, pulssianalyysi. `rtl_433 -x <optiot> -r sample`: flex dekooderi, tiedosto.
 
+#### NFC ja RFID
 
+NFC tiedonsiirto perustuu komento-vastaus pariin : Command APDU (C-APDU) ja Response APDU (R-APDU). Esim. lukijalaite lähettää kortille (C-APDU) ja kortti vastaa (R-APRDU).
+
+C-APDU:
+````
+Header:
+CLA 1 tavu: Komentoluokka (esim. salattu)
+INS 1 tavu: Käskykoodi (esim. READ)
+P1 1 tavu: parametri 1
+P2 1 tavu: parametri 2
+Body:
+Lc 0-3 tavua: Data-kentän tavujen määrä (lenght)
+Data: kortille lähetettävä hyötykuorma
+Le 0-3: odotetun vastausdatan maksimipituus
+````
+
+R-ADPU
+````
+Body:
+Data: kortin palauttama hyötykuorma
+Trailer:
+SW1: suorituksen tilan pääkoodi
+SW2 suorituksen tilan tarkenne
+
+````
 
 ## a) Analysoi signaali
 

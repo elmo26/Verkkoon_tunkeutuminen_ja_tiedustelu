@@ -43,7 +43,9 @@ Tarkista että sample rate on oikein asetettu ja että autodetect parameters-toi
 
 ### Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali. Analysoi se valitsemallasi työkalulla. 
 
-Ajattelin ensin nauhoittaa oman signaalin sillä sdr-rtl löytyy kotoa, mutta totesin että kaikki kaukosäätimet/ laitteet käyttää infrapunasignaaleita joten ei oikein ollut mitä nauhoittaa. Tästä syystä päätin analysoida tunnilla nauhoittamani signaalin `rtl_433`-ohjelmalla.
+Päätin etsiä githubista jonkin sopivan näytteen ja analysoida sen `rtl_433`-ohjelmalla. Löysin näytteen nimeltä "keychain-1M38R-alarmoff.cu8" [rtl_433_tests](https://github.com/merbanan/rtl_433_tests/tree/master)-repositoriosta. Nappasin näytteen itselleni komennolla `wget https://github.com/merbanan/rtl_433_tests/blob/master/tests/simplisafe/keychain-1M38R-alarmoff.cu8`.
+
+
 
 ## b) Vapaaehtoinen bonus
 
